@@ -1,0 +1,42 @@
+{
+  "hello": {
+    "title": "ASL Sign for Hello",
+    "url": "https://www.signasl.org/sign/hello",
+    "summary": "A friendly greeting in ASL; the SignASL page shows the hand motion and timing so you can mirror the movement.",
+    "source": "SignASL",
+    "coaching": [
+      "Start with your hand near the forehead, palm facing outward.",
+      "Move the hand away from the head in a short, clean motion."
+    ]
+  },
+  "yes": {
+    "title": "ASL Sign for Yes",
+    "url": "https://www.signasl.org/sign/yes",
+    "summary": "This sign is commonly made by forming a fist and nodding it like a head nod for yes. Follow the video on SignASL for the exact motion.",
+    "source": "SignASL",
+    "coaching": [
+      "Make a fist with knuckles forward.",
+      "Nod the fist as if it were a head saying yes."
+    ]
+  },
+  "no": {
+    "title": "ASL Sign for No",
+    "url": "https://www.lifeprint.com/asl101/pages-signs/n/no.htm",
+    "summary": "Lifeprint explains the ASL sign for no using a simple finger tap motion that mimics the word “no.”",
+    "source": "Lifeprint",
+    "coaching": [
+      "Bring the index and middle finger to the thumb in a quick tap.",
+      "Keep the hand in front of you, palm facing forward."
+    ]
+  },
+  "please": {
+    "title": "ASL Sign for Please",
+    "url": "https://www.signasl.org/sign/please",
+    "summary": "SignASL demonstrates the circular motion on the chest used for “please,” including handshape and placement.",
+    "source": "SignASL",
+    "coaching": [
+      "Open hand, palm facing the chest.",
+      "Make a small clockwise circle on the chest."
+    ]
+  }
+}

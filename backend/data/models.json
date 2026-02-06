@@ -1,0 +1,12 @@
+{
+  "active": "base",
+  "versions": [
+    {
+      "id": "base",
+      "label": "Base (vendor) weights",
+      "path": "vendor/sign-language/models/islr-fp16-192-8-seed_all42-foldall-last.h5",
+      "created_at": null,
+      "notes": "Default vendor weights"
+    }
+  ]
+}

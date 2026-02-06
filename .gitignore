@@ -1,0 +1,28 @@
+.DS_Store
+.env
+.venv
+__pycache__/
+*.pyc
+
+# Local uploads / data
+backend/data/uploads/
+backend/data/landmarks/
+backend/data/models/
+backend/data/uploads.json
+*.npz
+
+# Non-committed semantic tests
+tests_semantic/
+
+# Local DB / docker
+pgdata/
+
+# Node / frontend artifacts
+node_modules/
+dist/
+
+.pytest_cache/
+.idea/
+.vscode/
+*.log
+.env.local

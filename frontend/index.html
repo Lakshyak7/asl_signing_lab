@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signing Tutorial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="splash" id="splash">
+        <div class="splash-inner">
+          <div class="splash-title">Learn to sign</div>
+          <div class="splash-sub">
+            Hold the sign steady until the counter fills. It takes a few seconds before each sign changes.
+          </div>
+          <div class="splash-cta">Click anywhere to continue</div>
+        </div>
+    </div>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Signing Lab &amp; Development</div>
+          <div class="brand-sub">Live practice + guided instruction</div>
+        </div>
+        <div class="controls">
+          <div class="mode-toggle">
+            <button class="icon-button" id="modeLearner">Learner</button>
+            <button class="icon-button" id="modeDeveloper">Developer</button>
+          </div>
+          <label class="select-wrap">
+            <span>Target sign</span>
+            <select id="signSelect"></select>
+          </label>
+          <button class="icon-button" id="settingsBtn" aria-label="Open settings">
+            LLM Config
+          </button>
+        </div>
+      </header>
+
+      <section class="settings" id="settingsPanel">
+        <div class="settings-row">
+          <label>
+            Ollama URL
+            <input id="llmBaseUrl" type="text" placeholder="http://localhost:11434" />
+          </label>
+          <label>
+            LLM model
+            <input id="llmModel" type="text" placeholder="qwen2.5:3b" />
+          </label>
+          <label>
+            Model version
+            <select id="modelVersionSelectUser"></select>
+          </label>
+          <label>
+            Enable live feedback
+            <input type="checkbox" id="llmEnabled" checked />
+          </label>
+        </div>
+        <div class="settings-row">
+          <button class="icon-button" id="modelSelectApplyUser">Use selected model</button>
+        </div>
+        <div class="settings-hint">
+          Requires Ollama running locally on `http://localhost:11434`.
+        </div>
+      </section>
+
+      <main class="split">
+        <section class="panel camera-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Camera practice</h2>
+              <p>Hold your hands in frame and mirror the tutorial. Keep the sign for 5–10 seconds for best results.</p>
+            </div>
+            <div class="status">
+              <span id="predLabel">Pred: --</span>
+              <span id="confLabel">Conf: --</span>
+            </div>
+          </div>
+          <div class="camera-wrap" id="cameraWrap">
+            <video id="camera" autoplay playsinline muted></video>
+            <canvas id="overlayCanvas"></canvas>
+            <div class="hint" id="holdHint">Hold the sign</div>
+            <div class="overlay" id="successOverlay">
+              <div class="checkmark">✓</div>
+              <div class="overlay-text">Matched</div>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <div class="chip" id="matchStatus">Waiting for match…</div>
+            <div class="chip outline" id="sequenceStatus">Seq: --</div>
+          </div>
+          <div class="sentence-card">
+            <div class="sentence-header">
+              <h3>Sentence builder (beta)</h3>
+              <div class="sentence-actions">
+                <button class="icon-button" id="sentenceClear">Clear</button>
+                <button class="icon-button" id="sentenceSave">Save</button>
+              </div>
+            </div>
+            <div class="sentence-text" id="sentenceText">—</div>
+            <div class="sentence-saved" id="sentenceSaved"></div>
+          </div>
+          <div class="footnote">Developed by Lakshya Kalra. Original model code + weights from <a href="https://github.com/209sontung/sign-language" target="_blank" rel="noreferrer">sign-language</a> (MIT License).</div>
+        </section>
+
+        <section class="panel tutorial-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Sign tutorial</h2>
+              <p id="tutorialTitle">Select a sign to view guidance.</p>
+            </div>
+          </div>
+          <div class="tutorial-card">
+            <div class="tutorial-summary" id="tutorialSummary">We’ll show a short explanation and a link to a public tutorial.</div>
+            <div class="tutorial-frame">
+              <iframe id="tutorialFrame" title="Sign tutorial" allowfullscreen></iframe>
+            </div>
+            <div class="tutorial-input">
+              <input id="tutorialUrl" placeholder="Paste a YouTube or embeddable video URL" />
+              <button class="icon-button" id="tutorialApply">Load</button>
+            </div>
+            <div class="tutorial-hint">Paste a direct video link to embed a clean player.</div>
+            <a class="tutorial-link" id="tutorialLink" href="#" target="_blank" rel="noreferrer">Open tutorial in new tab</a>
+            <div class="tutorial-meta" id="tutorialMeta"></div>
+          </div>
+          <div class="coaching-card">
+            <h3>Live LLM feedback (in testing)</h3>
+            <div class="coaching-empty" id="coachingEmpty">Waiting for live feedback…</div>
+            <div class="coaching-text" id="coachingText"></div>
+            <div class="coaching-actions">
+              <button class="icon-button" id="feedbackToggle">Start live feedback</button>
+              <button class="icon-button" id="feedbackNow">Get feedback now</button>
+            </div>
+          </div>
+          <div class="notes">
+            <h3>Notes</h3>
+            <textarea id="notes" placeholder="Add coaching cues, timing tips, or context for this sign."></textarea>
+          </div>
+        </section>
+      </main>
+      <section class="dev-panel" id="devPanel">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Developer mode</h2>
+              <p>Upload videos, label them, and manage model versions.</p>
+            </div>
+          </div>
+          <div class="dev-grid">
+            <div class="dev-card">
+              <h3>Upload a signing video</h3>
+              <input type="file" id="devVideo" accept="video/*" />
+              <input id="devLabel" placeholder="Label (what was signed)" />
+              <button class="icon-button" id="devUpload">Upload</button>
+              <div class="dev-status" id="devUploadStatus"></div>
+            </div>
+            <div class="dev-card">
+              <h3>Predict label</h3>
+              <select id="devUploadSelect"></select>
+              <button class="icon-button" id="devPredict">Predict</button>
+              <button class="icon-button" id="devExtract">Extract landmarks</button>
+              <div class="dev-status" id="devPredictStatus"></div>
+            </div>
+            <div class="dev-card">
+              <h3>Train new version</h3>
+              <input id="devTrainLabel" placeholder="Version label" />
+              <input id="devTrainNotes" placeholder="Notes (optional)" />
+              <button class="icon-button" id="devTrain">Train</button>
+              <div class="dev-status" id="devTrainStatus"></div>
+            </div>
+            <div class="dev-card">
+              <h3>Model version</h3>
+              <select id="modelVersionSelect"></select>
+              <button class="icon-button" id="modelSelectApply">Use this version</button>
+              <div class="dev-status" id="modelSelectStatus"></div>
+            </div>
+          </div>
+          <div class="dev-list">
+            <h3>Uploaded data</h3>
+            <div id="devUploadsList"></div>
+          </div>
+          <div class="footnote">Developed by Lakshya Kalra. Original model code + weights from <a href="https://github.com/209sontung/sign-language" target="_blank" rel="noreferrer">sign-language</a> (MIT License).</div>
+        </div>
+      </section>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
